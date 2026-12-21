@@ -3355,6 +3355,7 @@ if [ -f "$ROADMAP" ] && [ ! -L "$ROADMAP" ]; then
   ROADMAP_HISTORY_ID_SHA256='f982dce4be4080d8120a49f527c85d8a8af8a411597307fa003794be69644f32'
 
   ROADMAP_CURRENT_EXPECTED_IDS="$(cat <<'EOF_ROADMAP_CURRENT_EXPECTED_IDS'
+TASK-025-2
 TASK-028
 TASK-031
 TASK-032
@@ -3516,8 +3517,8 @@ EOF_ROADMAP_PREREQUISITE_EXPECTED_ROWS
       "Roadmap history contains unapproved status enum"
   fi
 
-  [ "$(roadmap_status_count 완료)" -eq 11 ] ||
-    add_failure "Roadmap 완료 count is not 11"
+  [ "$(roadmap_status_count 완료)" -eq 12 ] ||
+    add_failure "Roadmap 완료 count is not 12"
 
   [ "$(roadmap_status_count '진행중')" -eq 0 ] ||
     add_failure "Roadmap 진행중 count is not 0"
@@ -3525,8 +3526,8 @@ EOF_ROADMAP_PREREQUISITE_EXPECTED_ROWS
   [ "$(roadmap_status_count 계획)" -eq 0 ] ||
     add_failure "Roadmap 계획 count is not 0"
 
-  [ "$(roadmap_status_count '재확인필요')" -eq 68 ] ||
-    add_failure "Roadmap 재확인필요 count is not 68"
+  [ "$(roadmap_status_count '재확인필요')" -eq 67 ] ||
+    add_failure "Roadmap 재확인필요 count is not 67"
 
   if ! awk -F'|' '
     function t(s) {
@@ -3755,7 +3756,7 @@ EOF_ROADMAP_PREREQUISITE_EXPECTED_ROWS
       LC_ALL=C sort
   )"
 
-  if [ "$roadmap_current_row_count" -ne 11 ] ||
+  if [ "$roadmap_current_row_count" -ne 12 ] ||
      [ "$roadmap_current_actual_ids" != "$ROADMAP_CURRENT_EXPECTED_IDS" ]; then
     add_failure       "Roadmap current-status TASK ID membership mismatch"
   fi
