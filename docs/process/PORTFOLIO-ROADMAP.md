@@ -40,6 +40,7 @@
 | TASK-063 | 설명 중심 학습 정책 및 로드맵 근거 정비 | 완료 | Issue #110, PR #111, merge SHA `00560cee0c30a4cae85deef50be1ad28c7793820`; 최종 완료: 사용자 최종 완료 승인(WORK-18, MASTER 전달); 독립 이해도 검증 미실시, Level 미평가 |
 | TASK-028 | Redis/DB 장애 시나리오 구현 및 문서화 | 완료 | Issue #119, PR #120, merge SHA `c795d250a12ebfc52b5022a5fffe8d61c3b2d02e` (기능 병합 2026-11-20 KST); 최종 완료: 사용자 최종 완료 승인(2026-11-20 KST TASK-028 MASTER 방 WORK-25 사용자 지시 “TASK-028의 최종 완료를 승인한다.”, MASTER 전달); 설명 완료, 독립 이해도 검증 미실시, Level 미평가 |
 | TASK-043 | 장애 복구 전략 설계 + 코드 구현 | 완료 | Issue #123, PR #124, merge SHA `f79fb5f349f3692720bf8b902fc765f68988d429` (기능 병합 2026-11-24 KST); 착수 승인: TASK-043 MASTER 방 WORK-2 사용자 착수 승인; 계획 승인: MASTER 보고(WORK-5 복구 방식·등록본 결정, WORK-6 Issue 등록 승인, 원문 대조 미완료); 최종 완료: 사용자 최종 완료 승인(2026-11-24 KST TASK-043 MASTER 방 WORK-33 중단 보고 검토 후 MASTER 최종 완료 권고에 대한 사용자 답변 “TASK-043의 최종 완료를 승인합니다”, MASTER 전달); 설명 완료, 독립 이해도 검증 미실시, Level 미평가 |
+| TASK-025-2 | E2E 통합 시나리오 테스트 — 로그인 → 대기열 → 선점 → 예약 → 결제 → 취소/환불 | 완료 | Issue #131, PR #132, merge SHA `fe3074e440104fa576c747d97850269093ec5cb9` (기능 병합 2026-12-21 KST); 최종 완료: 사용자 최종 완료 결정(2026-12-21 KST TASK-025-2 MASTER 방 MASTER 권고에 대한 사용자 답변 “그렇게하자”, MASTER 전달); 설명 완료, 독립 이해도 검증 미실시, Level 미평가; 완료 기록 Issue #133 |
 
 ## 다음 직접 진행 순서
 
@@ -61,7 +62,7 @@ TASK-033-1
 
 A old roadmap의 고유 TASK 74개를 모두 보존한다.
 A에서 과거에 `완료` 또는 `남은 로드맵`으로 분류됐더라도 현재 근거가 확인되지 않으면 이 문서에서는 `재확인필요`로 기록한다.
-현재 근거가 확인된 TASK-031, MASTER에서 완료가 확정된 TASK-059·TASK-060, 기존 MASTER FINAL COMPLETE 보고가 있는 TASK-061, 사용자 최종 완료 승인이 기록된 TASK-063·TASK-033·TASK-033-1·TASK-028·TASK-043·TASK-062·TASK-032는 `완료`로 기록한다.
+현재 근거가 확인된 TASK-031, MASTER에서 완료가 확정된 TASK-059·TASK-060, 기존 MASTER FINAL COMPLETE 보고가 있는 TASK-061, 사용자 최종 완료 승인이 기록된 TASK-063·TASK-033·TASK-033-1·TASK-028·TASK-043·TASK-062·TASK-032·TASK-025-2는 `완료`로 기록한다.
 현재 `진행중` TASK는 없다.
 TASK별 학습·최종 완료 근거는 `## TASK 학습·완료 추적`에서 구분한다.
 
@@ -174,7 +175,7 @@ TASK별 학습·최종 완료 근거는 `## TASK 학습·완료 추적`에서 �
 | TASK-045 | 테스트 전략 문서화 | 재확인필요 | A old roadmap 기록만 확인됨; 현재 완료/진행 근거 재검증 필요 | 테스트 전략 (Week 11) |
 | TASK-025 | Testcontainers 통합 테스트 | 재확인필요 | A old roadmap 기록만 확인됨; 현재 완료/진행 근거 재검증 필요 | 테스트 전략 (Week 11) |
 | TASK-025-1 | 동시성 테스트 — 대기열 포함 전체 예약 플로우 | 재확인필요 | A old roadmap 기록만 확인됨; 현재 완료/진행 근거 재검증 필요 | Java 동시성 (Week 10) |
-| TASK-025-2 | E2E 통합 시나리오 테스트 — 로그인 → 대기열 → 선점 → 예약 → 결제 → 취소/환불 | 재확인필요 | A old roadmap 기록만 확인됨; 현재 완료/진행 근거 재검증 필요 | 테스트 전략 (Week 11) |
+| TASK-025-2 | E2E 통합 시나리오 테스트 — 로그인 → 대기열 → 선점 → 예약 → 결제 → 취소/환불 | 완료 | Issue #131, PR #132, merge SHA `fe3074e440104fa576c747d97850269093ec5cb9` (기능 병합 2026-12-21 KST); 최종 완료: 2026-12-21 KST 사용자 최종 완료 결정 | 테스트 전략 (Week 11) |
 | TASK-055 | Failover 테스트 시나리오 | 재확인필요 | A old roadmap 기록만 확인됨; 현재 완료/진행 근거 재검증 필요 | 커넥션 풀/Redis 장애 (Week 5, 8) |
 
 ### Phase 7. 성능 측정 & 관찰가능성
@@ -250,6 +251,7 @@ TASK별 학습·최종 완료 근거는 `## TASK 학습·완료 추적`에서 �
 | TASK-033-1 | 머지됨 (PR #116, `abe4cc9`) | 완료 (MASTER-3 설명 후 사용자 “설명 받았어” 수령 확인, MASTER 정확성 검토 완료, merge 전 설명 중심 gate 충족) | 미실시 (면접 모드 미요청, Level 미평가) | 개정 계약 (TASK-063 이후 계획 승인; 고위험, merge 전 설명 중심 gate: 설명·기록·사용자 설명 수령 확인·MASTER 정확성 검토) | 완료 (2026-11-19 사용자 최종 완료 승인, DoD 3·4 동결·RED 원본 소실과 재생본 검증 한계 수용, REVIEW-2 종료 범위는 G-1~G-4 한정, Netty 종료 ERROR 원인·영향 미확정과 남은 검증 한계 보존) | 착수: GitHub Issue #115; 머지: GitHub PR #116; 학습: 저장소 `docs/learning/TASK-033-1/INTERVIEW-NOTES.md`, MASTER 보고 (MASTER-3 설명과 사용자 수령 확인); 최종 완료: MASTER 보고 (2026-11-19 KST MASTER-3 방 사용자 최종 완료 승인, 원문 대조 미완료) |
 | TASK-028 | 머지됨 (PR #120, `c795d25`) | 완료 (WORK-20 설명 후 사용자 “TASK-028 설명 받았어.” 수령 확인, MASTER 정확성 검토 완료(WORK-21 반영본, 보정 4건 확인), merge 전 설명 중심 gate 충족) | 미실시 (면접 모드 미요청, Level 미평가) | 개정 계약 (TASK-063 이후 계획 승인; 고위험, merge 전 설명 중심 gate: 설명·기록·사용자 설명 수령 확인·MASTER 정확성 검토) | 완료 (2026-11-20 WORK-25 사용자 최종 완료 승인; 기능 병합 2026-11-20 PR #120; 승인 리뷰 5987530827, 최종 기능 head `2c1fa8d` CI run 44674357550 success 389 tests·0 failures·0 skipped; WORK-15 Low 5건 중 F-1~F-4 후속 이관, F-5 PR #120 본문 근거 링크로 보완; 실제 Redis 단절·락 자연 TTL 만료·실제 JWT 경로 미검증 등 검증 한계 보존) | 착수: GitHub Issue #119; 머지: GitHub PR #120; 학습: 저장소 `docs/learning/TASK-028/INTERVIEW-NOTES.md`; 최종 완료: MASTER 보고 (2026-11-20 KST TASK-028 MASTER 방 WORK-25 사용자 최종 완료 승인 지시) |
 | TASK-043 | 머지됨 (PR #124, `f79fb5f`) | 완료 (WORK-22 설명 후 사용자 “이제는 결제를 다시 시도안해도 예약번호로 확인 가능하다는 말이야?” 수령 확인, MASTER 정확성 검토 완료(WORK-24 반영본), merge 전 설명 중심 gate 충족) | 미실시 (면접 모드 미요청, Level 미평가) | 개정 계약 (TASK-063 이후 계획 승인; 고위험, merge 전 설명 중심 gate: 설명·기록·사용자 설명 수령 확인·MASTER 정확성 검토) | 완료 (2026-11-24 WORK-33 사용자 최종 완료 승인, 기능 병합(2026-11-24 PR #124)과 별개 사건; Issue #123 자동 종료; 승인 리뷰 6033708481, 로컬 WORK-16·PR CI run 45326051587·병합 후 main CI run 45328258290 각각 398 tests 통과(별도 실행, 합산 아님); WORK-20 독립 리뷰 Low 2건(F-1·F-2) ADR-008 반영) | 착수: GitHub Issue #123; 계획 승인: MASTER 보고 (WORK-5 등록본 결정, WORK-6 Issue 등록 승인, 원문 대조 미완료); 머지: GitHub PR #124; 학습: 저장소 `docs/learning/TASK-043/INTERVIEW-NOTES.md`, MASTER 보고 (WORK-22 설명과 사용자 수령 확인); 최종 완료: MASTER 보고 (2026-11-24 KST TASK-043 MASTER 방 WORK-33 중단 보고 검토 후 사용자 답변 “TASK-043의 최종 완료를 승인합니다”) |
+| TASK-025-2 | 머지됨 (PR #132, `fe3074e`; 구현 HEAD `e6bfa72`) | 완료 (WORK-20 MASTER 설명 중심 학습 제공·기록, 설명 대상 기준 SHA `fe3074e`, 사용자 “설명들엇어” 수령 확인, MASTER 정확성 검토 완료; 확인된 사용자 핵심 오개념 없음; 사용자 기여: 방향·범위·진행 방식 결정, 설명 수령, 최종 완료 결정 / AI 기여: 테스트 설계·구현 지원, 실행·분석, 독립 리뷰, 설명·검증 지원) | 미실시 (면접 모드 미요청, Level 미평가, 독립 재확인 미실시) | 개정 계약 (TASK-063 merge 이후 계획 승인, Issue #131; 계획 당시 대표·고위험 지정 여부 미확인; merge 전 학습 gate 별도 적용 없음, MASTER 인계 기록 기준) | 완료 (2026-12-21 사용자 최종 완료 결정, 기능 병합 2026-12-21 PR #132와 별개 사건; WORK-9 로컬 전체 회귀·PR CI run 50783917351·main CI run 50790440978 attempt 2 각각 400건 통과, 별도 실행이며 합산하지 않음; main CI attempt 1은 Maven Central HTTP 429로 Gradle 설정 단계 실패, 테스트 미실행; REVIEW-1 Finding 6건 현재 TASK 범위에서 해결, WORK-10 신규 Finding 0건; 잔여 한계는 Issue #133 Notes) | 머지: GitHub PR #132; 학습: MASTER 보고 (WORK-20 설명과 사용자 수령 확인, MASTER 정확성 검토), GitHub Issue #133; 최종 완료: MASTER 보고 (2026-12-21 KST TASK-025-2 MASTER 방 MASTER 권고에 대한 사용자 답변 “그렇게하자”, MASTER 전달), GitHub Issue #133 |
 | TASK-063 | 머지됨 (PR #111, `00560ce`) | 완료 (MASTER 설명 후 사용자 “진행하자” 수령 확인) | 미실시 (면접 모드 미요청, Level 미평가) | TASK 한정 결정 (Issue #110): 설명 중심, merge 전 설명·기록·사용자 설명 수령 확인·MASTER 정확성 검토 gate | 완료 (WORK-18 사용자 최종 완료 승인, 남은 Low·검증 한계 미해결 보존) | 머지: GitHub PR #111; 학습: 저장소 `docs/learning/TASK-063/INTERVIEW-NOTES.md`, MASTER 보고 (MASTER 설명과 사용자 수령 확인); 최종 완료: MASTER 보고 (WORK-18 사용자 최종 완료 승인) |
 
 ## Learning 연결

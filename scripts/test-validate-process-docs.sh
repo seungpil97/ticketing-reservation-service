@@ -5076,6 +5076,102 @@ else
     "Roadmap 진행중 count is not 0"
 fi
 
+# N218. TASK-025-2 full-history status reverted to the pre-completion value.
+fixture="$(make_fixture N218)"
+N218_FILE="$fixture/docs/process/PORTFOLIO-ROADMAP.md"
+N218_OLD='| TASK-025-2 | E2E 통합 시나리오 테스트 — 로그인 → 대기열 → 선점 → 예약 → 결제 → 취소/환불 | 완료 | Issue #131, PR #132, merge SHA `fe3074e440104fa576c747d97850269093ec5cb9` (기능 병합 2026-12-21 KST); 최종 완료: 2026-12-21 KST 사용자 최종 완료 결정 | 테스트 전략 (Week 11) |'
+N218_NEW='| TASK-025-2 | E2E 통합 시나리오 테스트 — 로그인 → 대기열 → 선점 → 예약 → 결제 → 취소/환불 | 재확인필요 | A old roadmap 기록만 확인됨; 현재 완료/진행 근거 재검증 필요 | 테스트 전략 (Week 11) |'
+
+if [ "$(
+  x2a_exact_line_count \
+    "$N218_FILE" \
+    "$N218_OLD"
+)" -ne 1 ]; then
+  record_fail \
+    "N218 Roadmap history fixture setup failed"
+elif ! x2a_replace_exact_line \
+  "$N218_FILE" \
+  "$N218_OLD" \
+  "$N218_NEW"
+then
+  record_fail \
+    "N218 Roadmap history fixture rewrite failed"
+elif [ "$(
+  x2a_exact_line_count \
+    "$N218_FILE" \
+    "$N218_OLD"
+)" -ne 0 ] ||
+     [ "$(
+  x2a_exact_line_count \
+    "$N218_FILE" \
+    "$N218_NEW"
+)" -ne 1 ]
+then
+  record_fail \
+    "N218 Roadmap history fixture postcondition failed"
+else
+  expect_fail \
+    "N218" \
+    "Roadmap TASK-025-2 full-history status reversion rejected" \
+    "$fixture" \
+    0 \
+    "Roadmap 완료 count is not 12"
+fi
+
+# N219. TASK-025-2 current-status row removed while full history stays completed.
+fixture="$(make_fixture N219)"
+N219_FILE="$fixture/docs/process/PORTFOLIO-ROADMAP.md"
+N219_OLD='| TASK-025-2 | E2E 통합 시나리오 테스트 — 로그인 → 대기열 → 선점 → 예약 → 결제 → 취소/환불 | 완료 | Issue #131, PR #132, merge SHA `fe3074e440104fa576c747d97850269093ec5cb9` (기능 병합 2026-12-21 KST); 최종 완료: 사용자 최종 완료 결정(2026-12-21 KST TASK-025-2 MASTER 방 MASTER 권고에 대한 사용자 답변 “그렇게하자”, MASTER 전달); 설명 완료, 독립 이해도 검증 미실시, Level 미평가; 완료 기록 Issue #133 |'
+
+if [ "$(
+  x2a_exact_line_count \
+    "$N219_FILE" \
+    "$N219_OLD"
+)" -ne 1 ]; then
+  record_fail \
+    "N219 Roadmap current-status fixture setup failed"
+elif ! awk \
+  -v old="$N219_OLD" '
+  BEGIN {
+    removed=0
+  }
+
+  $0 == old {
+    removed++
+    next
+  }
+
+  {
+    print
+  }
+
+  END {
+    if (removed != 1) {
+      exit 2
+    }
+  }
+' "$N219_FILE" > "$N219_FILE.tmp" ||
+   ! mv "$N219_FILE.tmp" "$N219_FILE"
+then
+  record_fail \
+    "N219 Roadmap current-status fixture rewrite failed"
+elif [ "$(
+  x2a_exact_line_count \
+    "$N219_FILE" \
+    "$N219_OLD"
+)" -ne 0 ]
+then
+  record_fail \
+    "N219 Roadmap current-status fixture postcondition failed"
+else
+  expect_fail \
+    "N219" \
+    "Roadmap TASK-025-2 current-status row removal rejected" \
+    "$fixture" \
+    0 \
+    "Roadmap current-status TASK ID membership mismatch"
+fi
+
 
 # ---------------------------------------------------------------------------
 # Z-2A Finding 1-4 regression helpers.
@@ -8291,6 +8387,7 @@ if s2_begin_case S4N3; then
     "Roadmap learning tracker TASK row outside approved table: TASK-033-1" \
     "Roadmap learning tracker TASK row outside approved table: TASK-028" \
     "Roadmap learning tracker TASK row outside approved table: TASK-043" \
+    "Roadmap learning tracker TASK row outside approved table: TASK-025-2" \
     "Roadmap learning tracker TASK row outside approved table: TASK-063"
 fi
 
